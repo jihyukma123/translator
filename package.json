@@ -1,0 +1,30 @@
+{
+  "name": "live-translator",
+  "version": "0.1.17",
+  "description": "Real-time English to Korean speech translator",
+  "main": "out/main/index.js",
+  "author": "Jeff",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "build:mac": "node scripts/bump-version.mjs && node scripts/prepare-mac-build.mjs && npm run build && node scripts/build-mac-unsigned.mjs",
+    "build:win": "node scripts/bump-version.mjs && node scripts/prepare-win-build.mjs && npm run build && electron-builder --win",
+    "build:all": "node scripts/bump-version.mjs && node scripts/prepare-mac-build.mjs && node scripts/prepare-win-build.mjs && npm run build && node scripts/build-mac-unsigned.mjs && electron-builder --win"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/ws": "^8.5.12",
+    "@vitejs/plugin-react": "^4.3.1",
+    "electron": "^31.3.0",
+    "electron-builder": "^24.13.3",
+    "electron-vite": "^2.3.0",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.0"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "ws": "^8.18.0"
+  }
+}

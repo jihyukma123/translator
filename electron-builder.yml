@@ -1,0 +1,31 @@
+appId: com.jeff.live-translator
+productName: Live Translator
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**/*
+  - package.json
+  - "!**/*.map"
+mac:
+  category: public.app-category.productivity
+  target:
+    - target: dmg
+      arch:
+        - arm64
+  artifactName: tr_mac.${ext}
+  hardenedRuntime: true
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    NSMicrophoneUsageDescription: This app uses your microphone to translate your speech in real time.
+win:
+  signAndEditExecutable: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: tr_windows.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
